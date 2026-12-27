@@ -310,7 +310,7 @@ async function play(){
   const end=document.createElement('div');end.id='end';end.innerHTML='<p>END</p>';document.body.append(end);noise(350);
   await wait(1500);tone(4);await wait(4100);
   const q=document.createElement('i');q.textContent='?';end.querySelector('p').append(q);noise(90);
-  await wait(2500);end.onclick=()=>location.href='index.html';
+  await wait(2500);
 }
 // 스마트폰 잠금화면
 async function phone(){
