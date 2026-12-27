@@ -64,7 +64,8 @@ p.big{font-size:34px;text-align:center}
 #grain,.fx{z-index:10!important}
 #warn button{color:#fff;border:1px solid #777;padding:8px 28px;font-size:17px}
 #crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-@media(min-width:600px){#phone{left:50%;right:auto;width:390px;margin-left:-195px;top:16px;bottom:16px;border:2px solid #3a3d46;border-radius:38px}}
+@media(min-width:600px){#phone{left:50%;right:auto;width:360px;margin-left:-180px;top:50%;bottom:auto;height:min(680px,calc(100vh - 48px));translate:0 -50%;border:2px solid #3a3d46;border-radius:38px}}
+@media(min-width:700px){#next{right:calc(50% - 336px);bottom:10vh}#hint{right:calc(50% - 288px);bottom:calc(10vh + 4px)}}
 .broken::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0006 3px 5px),linear-gradient(transparent 58%,#7b2cff33 62%,#00ffa022 66%,transparent 71%);mix-blend-mode:hard-light}
 #phone.dead{transform:scale(1,.004);opacity:0;transition:transform .5s,opacity .4s .5s}
 #phone.broken .colon{visibility:hidden}
@@ -321,6 +322,7 @@ async function phone(){
   const ph=document.createElement('div');ph.id='phone';
   ph.innerHTML='<div class="time">4<span class="colon">:</span>04</div><div class="date">20XX년 4월 4일</div><div class="list"></div>';
   document.body.append(ph);
+  const run=async()=>{
   await wait(1800);
   const list=ph.querySelector('.list');
   const say={
@@ -355,7 +357,9 @@ async function phone(){
   await wait(900);
   };
 
-  await breakPhone(ph,burst);
+  await burst();
+  };
+  await breakPhone(ph,run);
 }
 // 폰이 고장남: 금이 가고, 줄이 생기고, 글자가 깨지다가 꺼짐
 async function breakPhone(ph,during){
@@ -402,7 +406,7 @@ async function breakPhone(ph,during){
     const a=rnd(0,6.283),d=Math.abs(rnd(-1,1)*rnd(0,110)),px=cx+Math.cos(a)*d,py=cy+Math.sin(a)*d;
     x.fillStyle=`rgba(230,240,255,${rnd(.1,.75)})`;x.beginPath();x.moveTo(px,py);x.lineTo(px+rnd(-18,18),py+rnd(-18,18));x.lineTo(px+rnd(-18,18),py+rnd(-18,18));x.fill();
   }
-  noise(250);ph.append(crack);
+  ph.append(crack);
   await during();
   ph.insertBefore(bleed,crack);noise(300);await wait(1300);
   ph.classList.add('broken');noise(500);await wait(1200);
