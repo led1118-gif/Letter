@@ -95,6 +95,9 @@ $('#start').onclick=async()=>{
   await wait(3500);
   const off=document.createElement('div');off.style.cssText='position:fixed;inset:0;background:#000';document.body.append(off);
   await wait(1500);
+  const end=document.createElement('p');end.textContent='END';
+  end.style.cssText='position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;color:#ddd;font-size:44px;letter-spacing:.4em;padding-left:.4em;opacity:0;transition:opacity 1.2s';
+  off.append(end);await wait(50);end.style.opacity=1;
 };
 </script>
 </body>
